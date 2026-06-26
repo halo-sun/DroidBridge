@@ -18,15 +18,16 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm install
+
       - name: Download ADB + scrcpy
         run: node scripts/download-deps.mjs
-      - name: Build Windows installer
-        run: npx electron-builder --win nsis
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Build app with Electron Forge
+        run: npx electron-forge make --platform win32
+
       - name: Upload installer to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/DroidBridge-Setup-*.exe
+          files: out/make/**/*.exe
           draft: false
           prerelease: false
